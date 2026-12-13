@@ -7,9 +7,9 @@
     legalName: 'JAADRUV TRISTONE LLP',
     product: 'edukula',
     entityType: 'Limited Liability Partnership (LLP), India',
-    llpin: '',                       // LLP Identification Number from the Certificate of Incorporation
-    incorporated: '',                // e.g. "2026"
-    registeredOffice: 'Bengaluru, Karnataka, India',   // full address once ready
+    llpin: 'ADC-8003',                     // LLP Identification Number from the Certificate of Incorporation
+    incorporated: '30 September 2026',               // e.g. "2026"
+    registeredOffice: 'Raichur, Karnataka, India',   // full address once ready
     dpiit: '',                       // DPIIT Startup India recognition number
     startupKarnataka: '',            // Startup Karnataka registration ID
     gst: '',                         // GSTIN
@@ -77,7 +77,7 @@
       ['Entity', esc(COMPANY.entityType)],
       ['Registered office', esc(COMPANY.registeredOffice)],
       ['LLPIN', v(COMPANY.llpin)],
-      ['Year of incorporation', v(COMPANY.incorporated)],
+      ['Date of incorporation', v(COMPANY.incorporated)],
       ['DPIIT Startup India recognition', v(COMPANY.dpiit)],
       ['Startup Karnataka registration', v(COMPANY.startupKarnataka)]
     ];
