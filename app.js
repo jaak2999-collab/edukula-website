@@ -7,24 +7,43 @@
     legalName: 'JAADRUV TRISTONE LLP',
     product: 'edukula',
     entityType: 'Limited Liability Partnership (LLP), India',
-    llpin: 'ADC-8003',                     // LLP Identification Number from the Certificate of Incorporation
-    incorporated: '30 September 2026',               // e.g. "2026"
+    llpin: 'ADC-8003',                       // LLP Identification Number from the Certificate of Incorporation
+    incorporated: '30 September 2026',                // e.g. "2026"
     registeredOffice: 'Raichur, Karnataka, India',   // full address once ready
     dpiit: '',                       // DPIIT Startup India recognition number
     startupKarnataka: '',            // Startup Karnataka registration ID
     gst: '',                         // GSTIN
-    email: '',                       // e.g. hello@edukula.in
+    email: 'Jaak2999@gmail.com',                       // e.g. hello@edukula.in
     phone: '',                       // e.g. +91 ...
     hours: 'Monday to Saturday, 10 am to 6 pm IST',
     team: [
-      // { name: 'Full name', role: 'Founder and Designated Partner', bio: 'One line.' },
+      { name: 'Akhil R Uppalapati', role: 'Founder & Chief Executive Officer', line: 'Vision. Leadership. Transformation.',
+        short: 'A purpose-driven entrepreneur with a vision to redefine the intersection of technology, education and human potential. He leads the company\'s strategic direction, corporate development, innovation and long-term growth.',
+        bio: [
+          'Akhil R Uppalapati is a purpose-driven entrepreneur with a vision to redefine the intersection of technology, education and human potential.',
+          'As the Founder and Chief Executive Officer of JAADRUV TRISTONE LLP, he leads the company\'s strategic direction, corporate development, innovation and long-term growth. His entrepreneurial philosophy is centred on identifying emerging opportunities, challenging conventional approaches and transforming ambitious ideas into meaningful solutions.',
+          'Through edukula, he envisions a unified AI-powered ecosystem that transforms how individuals learn, innovate and advance professionally.',
+          'His leadership approach combines strategic foresight, entrepreneurial ambition and a commitment to creating lasting value. He believes that the true measure of innovation lies not only in technological advancement but also in the opportunities it creates for humanity.',
+          'With a global outlook and a purpose-led vision, Akhil aspires to build an enduring organisation that inspires innovation, empowers individuals and contributes to the future of intelligent technology.'
+        ],
+        quote: 'Leadership is not merely about building a successful enterprise; it is about creating a future that others can believe in.' },
+      { name: 'Jagadish Chowdary P Namala', role: 'Co-Founder & Chief Technology Officer', line: 'Intelligence. Innovation. Engineering.',
+        short: 'A technology-driven entrepreneur with a vision to transform complex challenges into intelligent, scalable and impactful digital solutions. He leads technology strategy, artificial intelligence, product architecture and engineering.',
+        bio: [
+          'Jagadish Chowdary P Namala is a technology-driven entrepreneur with a vision to transform complex challenges into intelligent, scalable and impactful digital solutions.',
+          'As the Co-Founder and Chief Technology Officer of JAADRUV TRISTONE LLP, he focuses on the company\'s technological strategy, artificial intelligence, product architecture, engineering development and research-driven innovation.',
+          'Through edukula, he works towards building an advanced technological ecosystem that seamlessly integrates artificial intelligence, intelligent automation and personalised digital experiences.',
+          'His approach to technology is founded on analytical thinking, creative problem-solving, engineering precision and continuous innovation. He believes that powerful technology should be sophisticated in its capabilities yet simple and accessible in its application.',
+          'With a commitment to technological excellence, scalability and future-ready innovation, Jagadish aspires to build intelligent systems that transcend conventional limitations and contribute to meaningful digital transformation.'
+        ],
+        quote: 'The true power of technology lies in transforming the impossible into the achievable.' }
     ]
   };
   const TBA = '<span class="badge">To be announced</span>';
   const v = s => s ? esc(s) : TBA;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  // ---------- Theme: white by day (06-18), black by night, toggle saves an override ----------
+  // ---------- Theme: white by default; the toggle switches to night (black) and saves the choice ----------
   const root = document.documentElement;
   const themeBtn = document.getElementById('themeBtn');
   const SUN = '<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
@@ -33,7 +52,7 @@
     get(k) { try { return localStorage.getItem('edukula.' + k); } catch (e) { return null; } },
     set(k, val) { try { if (val === null) localStorage.removeItem('edukula.' + k); else localStorage.setItem('edukula.' + k, val); } catch (e) { /* storage blocked */ } }
   };
-  function byClock() { const h = new Date().getHours(); return (h >= 6 && h < 18) ? 'light' : 'dark'; }
+  function byClock() { return 'light'; }  // default is always white
   function applyTheme(t) {
     root.setAttribute('data-theme', t);
     themeBtn.innerHTML = t === 'light' ? MOON : SUN;
@@ -45,8 +64,7 @@
     store.set('theme', next); applyTheme(next);
     say(next === 'light' ? 'Day mode: white background' : 'Night mode: black background');
   });
-  document.getElementById('themeReset').addEventListener('click', () => { store.set('theme', null); applyTheme(byClock()); say('Theme now follows the time of day'); });
-  setInterval(() => { if (!store.get('theme')) applyTheme(byClock()); }, 60000);
+  document.getElementById('themeReset').addEventListener('click', () => { store.set('theme', null); applyTheme(byClock()); say('Back to the white theme'); });
 
   // ---------- Toast ----------
   const toast = document.getElementById('toast'); let toastTimer;
@@ -92,10 +110,10 @@
     ['Hours', esc(COMPANY.hours)],
     ['Office', esc(COMPANY.registeredOffice)]
   ].map(([k, val]) => `<tr><th>${k}</th><td>${val}</td></tr>`).join('');
-  const team = document.getElementById('teamBlock');
-  team.innerHTML = COMPANY.team.length
-    ? COMPANY.team.map(m => `<div class="card soft"><h3>${esc(m.name)}</h3><p><b>${esc(m.role)}</b></p><p>${esc(m.bio || '')}</p></div>`).join('')
-    : `<div class="card soft" style="grid-column:1/-1"><span class="badge">To be announced</span><p>Founder and partner profiles will be published here.</p></div>`;
+  const person = (m, full) => `<div class="card soft"><span class="num">${esc(m.line.toUpperCase())}</span><h3>${esc(m.name)}</h3><p><b>${esc(m.role)}</b></p>${full ? m.bio.map(p => `<p>${esc(p)}</p>`).join('') : `<p>${esc(m.short)}</p>`}<p><i>\u201C${esc(m.quote)}\u201D</i></p></div>`;
+  document.getElementById('teamBlock').innerHTML = COMPANY.team.map(m => person(m, true)).join('');
+  const teamHome = document.getElementById('teamHome');
+  if (teamHome) teamHome.innerHTML = COMPANY.team.map(m => person(m, false)).join('');
 
   // ---------- Contact form and school waitlist ----------
   // Messages are stored in our Supabase database (table "enquiries") when window.EDUKULA_CONFIG
